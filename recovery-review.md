@@ -1,5 +1,5 @@
-Root cause and local proof: TODO
-Running image identity: TODO
-Cloud Run revision and log investigation: TODO
-Known-good traffic rollback proposal: TODO
-Post-recovery verification and limits: TODO
+git diff -- Dockerfile recovery-review.md1. Root cause and local proof: The original CMD referenced missing.py and the container exited with the error shown in my logs. Changing it to app.py allowed startup. The probe requested /ready, which returned 404, while /health returned 200; changing the probe to /health produced the health result shown in my screenshot.
+2. Running image identity: The running container image ID is [paste actual ID]; the built parcelstatus:fixed image ID is [paste actual ID]. State whether they match.
+3. Cloud Run revision and log investigation: In the supplied hypothetical record, inspect service parcelstatus in us-central1, candidate revision parcelstatus-00002-bad, its readiness status and revision-specific startup logs.
+4. Known-good traffic rollback proposal: Propose directing 100% of traffic to the supplied known-good revision parcelstatus-00001-good.
+5. Post-recovery verification and limits: Propose checking revision readiness, logs, traffic routing and the actual service /health response. Local Docker evidence does not prove Cloud Run readiness or that a cloud rollback occurred.
